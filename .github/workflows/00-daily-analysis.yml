@@ -603,6 +603,9 @@ jobs:
             python main.py $FORCE_RUN_ARG
           fi
       
+      - name: 附加方程式新闻汇总
+        if: success()
+          run: python fetch_eqn_daily.py
       - name: 发布到微信公众号
         if: success()
         env:
